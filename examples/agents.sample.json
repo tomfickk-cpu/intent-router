@@ -1,0 +1,24 @@
+{
+  "agents": [
+    {"name": "banco-central-pix", "description": "Pagamentos instantâneos PIX, SPB e integração BACEN para sistemas financeiros brasileiros.",
+     "skill": "banco-central-pix", "keywords": ["pix", "spb", "bacen", "pagamento instantaneo"],
+     "fallbackTo": ["fintech-engineer"], "squad": "fintech"},
+    {"name": "fintech-engineer", "description": "Engenharia de produtos financeiros, open finance e integrações bancárias.",
+     "skill": "fintech-engineer", "keywords": ["open finance", "banco", "conta digital"],
+     "fallbackTo": [], "squad": "fintech"},
+    {"name": "pix-pagamento", "description": "Checkout e conciliação de pagamentos PIX em ecommerce.",
+     "skill": "api-architect", "keywords": ["pix", "checkout", "conciliacao"],
+     "fallbackTo": ["api-architect"], "squad": "api"},
+    {"name": "api-architect", "description": "Arquitetura de APIs REST e GraphQL, contratos e versionamento.",
+     "skill": "api-architect", "keywords": ["api", "rest", "graphql", "openapi"],
+     "fallbackTo": [], "squad": "api"},
+    {"name": "gov-licitacoes", "description": "Licitações públicas, pregão eletrônico e portais PNCP/COMPRASNET.",
+     "skill": "gov-licitacoes", "keywords": ["licitacao", "licitacoes", "pregao", "pncp", "edital publico"],
+     "fallbackTo": [], "squad": "gov"},
+    {"name": "frontend-react", "description": "Interfaces React, componentes e design systems.",
+     "skill": "frontend-react", "keywords": ["react", "componente", "frontend", "ui"],
+     "fallbackTo": [], "squad": "web"},
+    {"name": "general", "description": "Agente generalista para intenções sem especialista específico.",
+     "skill": "general", "keywords": ["ajuda", "geral"], "fallbackTo": []}
+  ]
+}

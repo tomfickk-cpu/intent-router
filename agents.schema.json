@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://opencode.example.com/agents.schema.json",
+  "title": "OpenCode Orchestrator Agent Catalog Schema",
+  "description": "Schema for the agents.json catalog used by the orchestrator routing system",
+  "type": "object",
+  "required": ["agents"],
+  "additionalProperties": false,
+  "properties": {
+    "agents": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "required": ["name", "description", "skill", "keywords", "fallbackTo"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$",
+            "description": "Agent name in kebab-case, unique identifier"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 40,
+            "description": "Professional description of agent purpose and capabilities"
+          },
+          "skill": {
+            "type": "string",
+            "minLength": 1,
+            "description": "OpenCode skill name this agent maps to"
+          },
+          "keywords": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[a-z0-9 ./\\-]+$"
+            },
+            "uniqueItems": true,
+            "description": "Lowercase keywords for routing (word-boundary matched)"
+          },
+          "fallbackTo": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "uniqueItems": true,
+            "description": "Ordered list of fallback agent names from the same catalog"
+          },
+          "squad": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$",
+            "description": "Optional squad grouping key (v4.12.0); agents sharing a squad elect a healthy peer as intermediate supervisor — default squad is the agent's skill"
+          },
+          "capabilities": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "read": { "type": "boolean" },
+              "write": { "type": "boolean" },
+              "network": { "type": "boolean" }
+            },
+            "description": "Optional per-agent permission override (v4.3.0); default is derived from the agent category — injected into the task payload"
+          },
+          "eval_cases": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                { "type": "string", "minLength": 5 },
+                {
+                  "type": "object",
+                  "required": ["goal"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "goal": { "type": "string", "minLength": 5 },
+                    "also_accept": {
+                      "type": "array",
+                      "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" }
+                    }
+                  }
+                }
+              ]
+            },
+            "uniqueItems": true,
+            "description": "Optional per-agent quality cases (rodada 65): goals that MUST route to this agent (string) or to it/declared siblings ({goal, also_accept}) — behavior regression gate wired into routing_eval/pytest"
+          }
+        }
+      }
+    }
+  }
+}
