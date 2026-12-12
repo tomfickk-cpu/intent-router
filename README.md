@@ -4,7 +4,9 @@
 
 Roteamento por intenção **determinístico** para catálogos de agentes — o núcleo
 aberto do [Orchestrator](https://github.com/tomfickk-cpu/orchestrator)
-(966 agentes em produção, < 1 ms por decisão, zero dependências de LLM).
+(966 agentes em produção, ~23 ms p50 por decisão medido em
+[benchmarks](https://github.com/tomfickk-cpu/orchestrator/blob/main/docs/benchmarks/latest.md),
+zero dependências de LLM).
 
 ## O que é aberto vs. o que é comercial
 
